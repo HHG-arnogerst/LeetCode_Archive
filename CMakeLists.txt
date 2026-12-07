@@ -8,4 +8,5 @@ add_executable(LeetCode
         Median_of_Two_Sorted_Arrays.cpp
         Longest_Substring_Without_Repeating_Char.cpp
         "Zigzag Conversion.cpp"
+        "Reverse Integer.cpp"
 )

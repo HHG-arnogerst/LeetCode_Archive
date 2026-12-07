@@ -7,4 +7,5 @@ add_executable(LeetCode
         Longest_Palindrome_Substring.cpp
         Median_of_Two_Sorted_Arrays.cpp
         Longest_Substring_Without_Repeating_Char.cpp
+        "Zigzag Conversion.cpp"
 )

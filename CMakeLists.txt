@@ -9,4 +9,5 @@ add_executable(LeetCode
         Longest_Substring_Without_Repeating_Char.cpp
         "Zigzag Conversion.cpp"
         "Reverse Integer.cpp"
+        string_to_int.cpp
 )

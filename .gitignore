@@ -2,3 +2,6 @@
 .exe
 # Ignore txt
 .txt
+/Integer_to_Roman.exe
+/string_to_int.exe
+/threesome.exe

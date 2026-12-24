@@ -1,5 +1,5 @@
 #include "string"
-
+using std::string;
 class Solution {
 public:
     int findCharIndex(char *res, char c,int len){

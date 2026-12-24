@@ -3,6 +3,7 @@
 #include "stdio.h"
 #include "string"
 #include <math.h>
+#include <iostream>
 using std::string;
 
 string intToRoman(int num);
@@ -25,14 +26,14 @@ int getLength(int x);
 
 RomanNum romanNum;
 
-void factory(int &div);
+auto factory(int &div) -> string;
 
 int reverseFac(string s);
 
 int main() {
     int num = 58;
     int div = pow(10, getLength(num) - 1);
-    printf("%d ",reverseFac("MCMXCIV"));
+    std::cout<<factory(num);
     /*printf("%d\n", div);
     printf("%d\n", num / div);*/
     return  0;
@@ -56,111 +57,137 @@ int getLength(int x) {
     return count;
 }
 
-void factory(int &div) {
+auto factory(int &div) -> string {
+    std::string result;
     if (div == 0)
-        return;
+        return "";
     if (div >= romanNum.num[12]) {
-        printf("%s", romanNum.roman[12].c_str());
+        result.append(romanNum.roman[12]);
+        //printf("%s", romanNum.roman[12].c_str());
         div -= romanNum.num[12];
-        factory(div);
-        return;
+        result.append(factory(div));
+        return result;
     }
     if (div >= romanNum.num[11]) {
-        printf("%s", romanNum.roman[11].c_str());
+        result.append(romanNum.roman[11]);
+        //printf("%s", romanNum.roman[11].c_str());
         div -= romanNum.num[11];
-        factory(div);
-        return;
+        result.append(factory(div));
+        return result;
     }
     if (div >= romanNum.num[10]) {
-        printf("%s", romanNum.roman[10].c_str());
+        result.append(romanNum.roman[10]);
+        //printf("%s", romanNum.roman[10].c_str());
         div -= romanNum.num[10];
-        factory(div);
-        return;
+        result.append(factory(div));
+        return result;
     }
     if (div >= romanNum.num[9]) {
-        printf("%s", romanNum.roman[9].c_str());
+        result.push_back(romanNum.roman[9].at(0));
+        //printf("%s", romanNum.roman[9].c_str());
         div -= romanNum.num[9];
-        factory(div);
-        return;
+        result.append(factory(div));
+        return result;
     }
     if (div >= romanNum.num[8]) {
-        printf("%s", romanNum.roman[8].c_str());
+        result.append(romanNum.roman[8]);
+        //printf("%s", romanNum.roman[8].c_str());
         div -= romanNum.num[8];
-        factory(div);
-        return;
+        result.append(factory(div));
+        return result;
     }
     if (div >= romanNum.num[7]) {
-        printf("%s", romanNum.roman[7].c_str());
+        result.append(romanNum.roman[7]);
+        //printf("%s", romanNum.roman[7].c_str());
         div -= romanNum.num[7];
-        factory(div);
-        return;
+        result.append(factory(div));
+        return result;
     }
     if (div >= romanNum.num[6]) {
-        printf("%s", romanNum.roman[6].c_str());
+        result.append(romanNum.roman[6]);
+        //printf("%s", romanNum.roman[6].c_str());
 
         div -= romanNum.num[6];
-        factory(div);
-        return;
+        result.append(factory(div));
+        return result;
     }
     if (div >= romanNum.num[5]) {
-        printf("%s", romanNum.roman[5].c_str());
+        result.append(romanNum.roman[5]);
+        //printf("%s", romanNum.roman[5].c_str());
         div -= romanNum.num[5];
-        factory(div);
-        return;
+        result.append(factory(div));
+        return result;
+    }
+    if (div >= 10) {
+        result.append(romanNum.roman[4]);
+        div -= romanNum.num[4];
+        result.append(intToRoman(div));
+        return result;
     }
     switch (div) {
         case 1:
-            printf("%s", romanNum.roman[0].c_str());
+            result.append(romanNum.roman[0]);
+            //printf("%s", romanNum.roman[0].c_str());
             div -= romanNum.num[0];
             break;
 
         case 2:
-            printf("II");
+            result.append("II");
+            //printf("II");
             div = 0;
             break;
 
         case 3:
-            printf("III");
+            result.append("III");
+            //printf("III");
             div = 0;
             break;
 
         case 4:
-            printf("%s", romanNum.roman[1].c_str());
+            result.append(romanNum.roman[1]);
+            //printf("%s", romanNum.roman[1].c_str());
             div = 0;
             break;
 
         case 5:
-            printf("%s", romanNum.roman[2].c_str());
+            result.append(romanNum.roman[2]);
+            //printf("%s", romanNum.roman[2].c_str());
             div = 0;
             break;
 
         case 6:
-            printf("VI");
+            result.append("VI");
+            //printf("VI");
             div = 0;
             break;
 
         case 7:
-            printf("VII");
+            result.append("VII");
+            //printf("VII");
             div = 0;
             break;
 
         case 8:
-            printf("VIII");
+            result.append("VIII");
+            //printf("VIII");
             div = 0;
             break;
 
         case 9:
-            printf("%s", romanNum.roman[3].c_str());
+            result.append(romanNum.roman[3]);
+            //printf("%s", romanNum.roman[3].c_str());
             div = 0;
             break;
 
         case 10:
-            printf("%s", romanNum.roman[4].c_str());
+            result.append(romanNum.roman[4]);
+            //printf("%s", romanNum.roman[4].c_str());
             div = 0;
             break;
     }
     if (div > 0)
         factory(div);
+    return result;
 }
 
 int lookUp(char c) {

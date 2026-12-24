@@ -1,4 +1,6 @@
 #include <vector>
+#include <string>
+using std::string, std::vector;
 class Solution {
 public:
     bool is_even(int n){

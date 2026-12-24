@@ -53,7 +53,7 @@ auto backtrack(
 const int col = 3;
 
 auto main() -> int {
-    vector<int> arr = {-1, 0, 1, 2, -1, -4,5,6,8};
+    vector<int> arr = {2,-3,0,-2,-5,-5,-4,1,2,-2,2,0,2,-4,5,5,-10};
 
     vector<vector<int>> res ;
 
@@ -79,8 +79,24 @@ auto main() -> int {
             /*for (int k = 0; k < row.size(); ++k) {
                 std::cout << row[k] << " ";
             }*/
-            if (sumEqualZero(row))
-                res.push_back(row);
+            if (sumEqualZero(row)) {
+                //res.push_back(row);
+                vector<int> temp = row;
+                sort(temp.begin(), temp.end());
+                bool duplicate = false;
+
+                for (const auto& existing : res) {
+                    if (existing == temp) {
+                        duplicate = true;
+                        break;
+                    }
+                }
+
+                if (!duplicate) {
+                    res.push_back(temp);
+                }
+            }
+
 
 
             //printf("---------------------------------------");
@@ -163,6 +179,8 @@ void choose(
 
         if (state.used[i]) continue;
 
+        //if (i>pos && arr[i] == arr[i - 1] && !state.used[i-1]) continue;
+
         state.used[i] = true;
         row.push_back(arr[i]);
 
@@ -179,6 +197,29 @@ void backtrack(
     MatrixState& state,
     MatrixCollection& collection
 ) {
+
+    int remaining = 0;
+
+    for (int i = 0; i < arr.size(); ++i) {
+        if (!state.used[i]) {
+            ++remaining;
+        }
+    }
+    // Không đủ phần tử để tạo thêm một hàng
+    if (remaining < COLS) {
+
+        if (!state.matrix.empty()) {
+            MatrixResult result;
+
+            result.idx = collection.results.size();
+            result.matrix = state.matrix;
+
+            collection.results.push_back(result);
+        }
+
+        return;
+    }
+
     // Kiểm tra đã sử dụng hết phần tử chưa
     if (state.matrix.size() * COLS == arr.size()) {
 
@@ -200,6 +241,12 @@ void backtrack(
     while (start < arr.size() && state.used[start]) {
         ++start;
     }
+
+    /*if (start > 0 &&
+    arr[start] == arr[start - 1] &&
+    !state.used[start - 1]) {
+        return;
+    }*/
 
     // Cố định phần tử đầu tiên của hàng
     state.used[start] = true;
